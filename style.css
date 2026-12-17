@@ -1,0 +1,44 @@
+:root{--daun:#2f6b2a;--kunyit:#f4b81f;--marun:#7a1f24;--emas:#ffd66b}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;font-family:"Comic Sans MS","Chalkboard SE",Nunito,sans-serif;background:var(--daun);touch-action:pan-y}
+#bg{position:fixed;inset:-20px;background:center/cover;filter:blur(5px);z-index:-2}
+#tikar{position:fixed;left:0;right:0;bottom:0;height:20vh;z-index:-1;border-top:6px solid var(--marun);background:repeating-linear-gradient(45deg,#c99a4ecc 0 14px,#a9752fcc 14px 28px)}
+button{font:inherit;cursor:pointer;border:0;transition:transform .2s,opacity .2s}
+button:hover,button:active{transform:scale(1.08)}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+header{height:13vh;min-height:60px;display:flex;align-items:flex-end;padding-bottom:1vh}
+#papan{position:relative;background:repeating-linear-gradient(2deg,#8a4b1f 0 9px,#7d411a 9px 12px);border:4px double var(--emas);border-radius:12px;padding:.4em 1.2em;box-shadow:0 6px 14px #0007}
+#papan::before,#papan::after{content:"";position:absolute;bottom:100%;left:14%;width:4px;height:12vh;background:#5b3212}
+#papan::after{left:auto;right:14%}
+h1{color:#fff3cf;font-size:clamp(.95rem,3.4vh,1.9rem);text-shadow:0 2px 0 #3b1d08;text-align:center}
+h1::before,h1::after{content:"✿";color:var(--kunyit);margin:0 .4em}
+#alat{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;display:flex;gap:8px;z-index:5}
+.plakat{width:46px;height:40px;background:#8a4b1f;color:#fff;border:3px solid var(--emas);border-radius:8px;font-size:1.2rem}
+main{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;gap:1.5vw;padding:0 8px}
+#buku{position:relative;aspect-ratio:16/9;width:min(calc(100vw - 250px),calc(68vh*16/9));border:8px solid var(--marun);outline:4px solid var(--emas);border-radius:12px;box-shadow:0 8px 0 #f3e1b5,0 14px 0 var(--marun),0 30px 40px #0009;background:#000}
+#gambar,#video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#video{opacity:0;pointer-events:none}#video.tampil{opacity:1}
+.bulat{flex:none;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,#b86d2e 45%,#6e3613);border:5px dashed var(--emas);box-shadow:0 0 0 4px var(--marun),0 8px 16px #0008;color:#fff3cf;font-size:2rem;position:relative}
+.bulat::after{content:"✿";position:absolute;top:-16px;right:-6px;color:var(--kunyit);text-shadow:0 2px 3px #000a}
+.bulat:disabled{opacity:.35;cursor:default;transform:none}
+#ketuk{position:absolute;left:50%;top:calc(100% - 3em);translate:-50% 0;background:var(--kunyit);color:var(--marun);font-weight:bold;font-size:clamp(.75rem,2.4vh,1.2rem);padding:.4em 1.1em;border-radius:40px;border:3px solid #fff;white-space:nowrap;z-index:2}
+#lewati{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--daun);color:#fff;border:2px solid var(--emas);border-radius:40px 4px;padding:.6em 1.4em;font-weight:bold;z-index:5}
+footer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+#batu{display:flex;gap:10px}
+#batu span{width:30px;height:22px;border-radius:50%;background:#9b978c;border-bottom:4px solid #5f5b52;transition:.3s}
+#batu span.aktif{background:var(--emas);border-color:#b8860b;box-shadow:0 0 14px 5px var(--emas)}
+#nomor{background:var(--marun);color:#fff;border-radius:20px;padding:0 .9em}
+#kelopak{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#kelopak span{position:absolute;top:-20px;width:14px;height:18px;background:var(--kunyit);border-radius:100% 0;animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translate(60px,105vh) rotate(540deg)}}
+@media(orientation:portrait){
+header{margin-top:56px}
+main{flex-wrap:wrap;align-content:flex-end;gap:36px 70px;padding-bottom:12px}
+#buku{order:-1;width:calc(100vw - 30px);margin-bottom:6vh}
+#ketuk{top:calc(100% + 18px)}
+.bulat{width:72px;height:72px}}
+@media(orientation:landscape) and (max-height:500px){
+header{min-height:44px}footer{flex-direction:row;gap:12px;padding:4px}
+#buku{width:min(calc(100vw - 200px),calc(64vh*16/9))}
+.bulat{width:64px;height:64px;align-self:flex-end}
+#lewati{right:6px;bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
