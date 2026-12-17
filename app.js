@@ -4,14 +4,14 @@ const video = $("video"), narasi = $("narasi"), gambar = $("gambar");
 let hal = 0, tujuan = null, senyap = false;
 
 function putarNarasi() {
-  narasi.src = `audio/audio${hal + 1}.mp3`;
+  narasi.src = `audio${hal + 1}.mp3`;
   narasi.muted = senyap;
   narasi.play().catch(() => {}); // peramban menahan suara sebelum ada ketukan
 }
 function tampilkan() {
-  gambar.src = `img/gambar${hal + 1}.jpg`;
+  gambar.src = `gambar${hal + 1}.jpg`;
   gambar.alt = $("judul").textContent = JUDUL[hal];
-  $("bg").style.backgroundImage = `url(img/gambar${hal + 1}.jpg)`;
+  $("bg").style.backgroundImage = `url(gambar${hal + 1}.jpg)`;
   $("nomor").textContent = `${hal + 1}/7`;
   [...$("batu").children].forEach((b, i) => b.classList.toggle("aktif", i === hal));
   $("kiri").disabled = hal === 0;
@@ -40,10 +40,10 @@ function maju() {
   $("ketuk").hidden = true;
   $("lewati").hidden = false;
   // membuka izin audio saat ketukan (penting untuk iPhone)
-  narasi.src = `audio/audio${tujuan + 1}.mp3`;
+  narasi.src = `audio${tujuan + 1}.mp3`;
   narasi.muted = true;
   narasi.play().then(() => { if (tujuan !== null) narasi.pause(); }).catch(() => {});
-  video.src = `video/video${tujuan}.mp4`;
+  video.src = `video${tujuan}.mp4`;
   video.muted = senyap;
   video.play().catch(e => { if (e.name !== "AbortError") selesai(); });
 }
